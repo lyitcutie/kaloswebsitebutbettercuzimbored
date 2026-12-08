@@ -6,51 +6,65 @@
   <title>KALOSPH Trading Group — San Mateo Org Chart</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="page-shell">
-    <!-- Top Poster Header matching ORG CHART (1).pdf -->
-    <header class="poster-header">
-      <div class="poster-top-bar">
-        <div class="brand-lockup">
-          <span class="brand-main">KALOSPH</span>
-          <span class="brand-sub">TRADING GROUP</span>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <div class="app-container">
+    <!-- Modern Frosted Top Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-identity">
+          <div class="brand-badge">K</div>
+          <div>
+            <div class="brand-title-row">
+              <span class="brand-name">KALOSPH</span>
+              <span class="brand-divider">•</span>
+              <span class="brand-group">TRADING GROUP</span>
+            </div>
+            <p class="brand-subtitle">San Mateo Organizational Directory &amp; Structure</p>
+          </div>
         </div>
-        <div class="hq-badge">SAN MATEO</div>
+
+        <div class="hq-chip">
+          <span class="pulse-dot"></span>
+          <span>SAN MATEO HQ</span>
+        </div>
       </div>
 
-      <div class="poster-hero">
-        <h1 class="org-main-title">KALOS PH SAN MATEO<br />TRADING GROUP ORG CHART</h1>
-        <div class="branch-strip" aria-label="Operating Branches">
-          <span class="branch-pill">KALOSPH</span>
-          <span class="branch-pill">SAN MATEO RIZAL</span>
-          <span class="branch-pill">KASIGLAHAN MONTALBAN</span>
-          <span class="branch-pill">TAÑONG MARIKINA</span>
-          <span class="branch-pill">TRADING GROUP</span>
-        </div>
+      <div class="branch-bar" aria-label="Operating Branches">
+        <span class="branch-tag">KALOSPH</span>
+        <span class="branch-tag">San Mateo Rizal</span>
+        <span class="branch-tag">Kasiglahan Montalban</span>
+        <span class="branch-tag">Tañong Marikina</span>
+        <span class="branch-tag">Trading Group</span>
       </div>
 
-      <!-- Filter & Search Controls -->
-      <div class="toolbar" role="region" aria-label="Chart Controls">
-        <div class="search-box">
+      <!-- Search & View Controls -->
+      <div class="controls-bar" role="region" aria-label="Chart Controls">
+        <div class="search-field">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
           <label for="orgSearch" class="sr-only">Search name, role, or department</label>
           <input
             id="orgSearch"
             type="search"
-            placeholder="Search name, role, or department..."
+            placeholder="Search person, role, or department..."
             autocomplete="off"
           />
-          <button id="clearSearchBtn" type="button" class="btn-icon" title="Clear search" aria-label="Clear search">
+          <button id="clearSearchBtn" type="button" class="clear-btn" title="Clear search" aria-label="Clear search">
             &times;
           </button>
         </div>
 
-        <div class="filter-group">
+        <div class="controls-actions">
           <label for="deptFilter" class="sr-only">Filter by department</label>
-          <select id="deptFilter">
-            <option value="ALL">All Departments</option>
+          <select id="deptFilter" class="control-select">
+            <option value="ALL">All Departments (5)</option>
             <option value="PRODUCTION">Production</option>
             <option value="MARKETING">Marketing</option>
             <option value="ADMIN">Admin</option>
@@ -58,41 +72,41 @@
             <option value="HUMAN RESOURCES">Human Resources</option>
           </select>
 
-          <button id="expandAllBtn" type="button" class="btn-outline">Expand All</button>
-          <button id="collapseAllBtn" type="button" class="btn-outline">Compact View</button>
+          <button id="expandAllBtn" type="button" class="control-btn">Full View</button>
+          <button id="collapseAllBtn" type="button" class="control-btn">Compact</button>
         </div>
       </div>
     </header>
 
     <!-- Main Organizational Chart Canvas -->
-    <main id="orgChartRoot" class="org-chart-main" aria-live="polite"></main>
+    <main id="orgChartRoot" class="org-canvas" aria-live="polite"></main>
 
-    <!-- Poster Footer -->
-    <footer class="poster-footer">
-      <p>Click any <strong>Department</strong> header to view department details, or click any <strong>Person</strong> to view role details.</p>
+    <!-- Minimal Footer -->
+    <footer class="app-footer">
+      <span>Click any <strong>Department</strong> header for overview &amp; roster, or click any <strong>Team Member</strong> for role details.</span>
     </footer>
   </div>
 
-  <!-- Slide-over / Modal Detail Drawer -->
-  <div id="detailBackdrop" class="detail-backdrop" aria-hidden="true">
+  <!-- Slide-over Detail Drawer -->
+  <div id="detailBackdrop" class="drawer-backdrop" aria-hidden="true">
     <aside
       id="detailModal"
-      class="detail-modal"
+      class="detail-drawer"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modalTitle"
     >
-      <div class="detail-modal-header">
-        <div>
-          <span id="modalEyebrow" class="modal-eyebrow">DETAILS</span>
-          <h2 id="modalTitle" class="modal-title">Title</h2>
-          <p id="modalSubtitle" class="modal-subtitle"></p>
+      <div class="drawer-header">
+        <div class="drawer-header-text">
+          <span id="modalEyebrow" class="drawer-eyebrow">DETAILS</span>
+          <h2 id="modalTitle" class="drawer-title">Title</h2>
+          <p id="modalSubtitle" class="drawer-subtitle"></p>
         </div>
-        <button id="closeModalBtn" type="button" class="close-modal-btn" aria-label="Close details">
+        <button id="closeModalBtn" type="button" class="drawer-close-btn" aria-label="Close details">
           &times;
         </button>
       </div>
-      <div id="modalBody" class="detail-modal-body"></div>
+      <div id="modalBody" class="drawer-body"></div>
     </aside>
   </div>
 
