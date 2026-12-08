@@ -1,6 +1,6 @@
 /* ==========================================================================
    KALOSPH TRADING GROUP — MODERN ANIMATED ORG CHART STYLES
-   Custom Department & Role Color Coding + Full Responsive Support
+   Owl Emblem Integration + Custom Department & Role Colors + Responsive
    ========================================================================== */
 
 :root {
@@ -97,6 +97,65 @@ body {
   border: 0;
 }
 
+/* ==========================================================================
+   OWL ICON EMBLEM STYLING (Tinted cleanly to match each accent color)
+   ========================================================================== */
+.emblem-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.emblem-img.is-broken {
+  display: none;
+}
+
+.emblem-fallback {
+  display: none;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.emblem-img.is-broken + .emblem-fallback {
+  display: inline-block;
+}
+
+/* White owl on dark/colored badges */
+.owl-white {
+  filter: brightness(0) invert(1);
+}
+
+/* Colored owl on light/soft badges */
+.owl-exec {
+  filter: invert(8%) sepia(82%) saturate(4737%) hue-rotate(220deg) brightness(86%) contrast(106%);
+}
+
+.owl-production {
+  filter: invert(18%) sepia(95%) saturate(3563%) hue-rotate(207deg) brightness(91%) contrast(104%);
+}
+
+.owl-marketing {
+  filter: invert(11%) sepia(93%) saturate(5667%) hue-rotate(356deg) brightness(72%) contrast(116%);
+}
+
+.owl-admin {
+  filter: invert(49%) sepia(56%) saturate(2274%) hue-rotate(246deg) brightness(94%) contrast(94%);
+}
+
+.owl-auditor {
+  filter: invert(45%) sepia(79%) saturate(2893%) hue-rotate(324deg) brightness(103%) contrast(101%);
+}
+
+.owl-hr {
+  filter: invert(53%) sepia(83%) saturate(2439%) hue-rotate(344deg) brightness(102%) contrast(101%);
+}
+
+.owl-graphic {
+  filter: brightness(0);
+}
+
 /* Main App Container */
 .app-container {
   max-width: 1400px;
@@ -146,18 +205,21 @@ body {
 }
 
 .brand-badge {
-  width: 46px;
-  height: 46px;
-  border-radius: 13px;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
   background: linear-gradient(135deg, var(--color-exec) 0%, var(--color-production) 100%);
   color: #ffffff;
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 1.5rem;
-  font-weight: 700;
+  padding: 7px;
   display: grid;
   place-items: center;
-  box-shadow: 0 8px 18px -4px rgba(0, 22, 80, 0.42);
+  box-shadow: 0 8px 18px -4px rgba(0, 22, 80, 0.38);
   flex-shrink: 0;
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.brand-badge:hover {
+  transform: scale(1.05) rotate(-2deg);
 }
 
 .brand-title-row {
@@ -209,6 +271,17 @@ body {
   letter-spacing: 0.08em;
 }
 
+.chip-owl {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  filter: invert(8%) sepia(82%) saturate(4737%) hue-rotate(220deg) brightness(86%) contrast(106%);
+}
+
+.chip-owl.is-broken {
+  display: none;
+}
+
 .pulse-dot {
   width: 8px;
   height: 8px;
@@ -238,6 +311,9 @@ body {
 }
 
 .branch-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -253,6 +329,17 @@ body {
 .branch-tag:hover {
   background: #e2e8f0;
   transform: translateY(-1px);
+}
+
+.mini-owl {
+  width: 12px;
+  height: 12px;
+  object-fit: contain;
+  opacity: 0.65;
+}
+
+.mini-owl.is-broken {
+  display: none;
 }
 
 /* Controls Toolbar */
@@ -462,7 +549,7 @@ body {
 }
 
 /* ==========================================================================
-   DEPARTMENT CARDS (Exact Requested Colors)
+   DEPARTMENT CARDS (Exact Requested Colors + Owl Header Icon)
    ========================================================================== */
 .dept-card {
   background: var(--surface);
@@ -524,6 +611,29 @@ body {
   transform: translateX(100%);
 }
 
+.dept-header-main {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.dept-owl-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 5px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.22s var(--ease-spring);
+}
+
+.dept-header:hover .dept-owl-box {
+  transform: scale(1.07) rotate(-3deg);
+}
+
 /* Production: Cobalt Blue #004aad */
 .dept-card--production .dept-header {
   background: var(--color-production);
@@ -553,6 +663,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .dept-kicker {
@@ -596,7 +707,7 @@ body {
 }
 
 /* ==========================================================================
-   PERSON & ROLE NODES (Department & Role Color Accents)
+   PERSON & ROLE NODES (Owl Avatar + Department/Role Color Accents)
    ========================================================================== */
 .node-card {
   width: 100%;
@@ -628,14 +739,11 @@ body {
 }
 
 .node-avatar {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 10px;
   background: var(--color-production-soft);
-  color: var(--color-production);
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 0.8rem;
-  font-weight: 700;
+  padding: 5px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -643,7 +751,7 @@ body {
 }
 
 .node-card:hover .node-avatar {
-  transform: scale(1.06);
+  transform: scale(1.07);
 }
 
 .node-info {
@@ -651,6 +759,23 @@ body {
   flex-direction: column;
   min-width: 0;
   flex: 1;
+}
+
+.node-role-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.role-owl {
+  width: 12px;
+  height: 12px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.role-owl.is-broken {
+  display: none;
 }
 
 .node-role {
@@ -706,11 +831,10 @@ body {
 }
 
 .node-card--exec .node-avatar {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   background: var(--color-exec);
-  color: #ffffff;
-  font-size: 0.9rem;
+  padding: 6px;
 }
 
 .node-card--exec .node-role {
@@ -722,14 +846,12 @@ body {
   color: var(--color-exec);
 }
 
-/* Department-specific member node accents */
 /* Production (#004aad) */
 .dept-card--production .node-role {
   color: var(--color-production);
 }
 .dept-card--production .node-avatar {
   background: var(--color-production-soft);
-  color: var(--color-production);
 }
 .dept-card--production .node-card--supervisor {
   background: var(--color-production-soft);
@@ -737,7 +859,6 @@ body {
 }
 .dept-card--production .node-card--supervisor .node-avatar {
   background: var(--color-production);
-  color: #ffffff;
 }
 .dept-card--production .node-card:hover {
   border-color: var(--color-production);
@@ -749,7 +870,6 @@ body {
 }
 .dept-card--marketing .node-avatar {
   background: var(--color-marketing-soft);
-  color: var(--color-marketing);
 }
 .dept-card--marketing .node-card--head {
   background: var(--color-marketing-soft);
@@ -757,7 +877,6 @@ body {
 }
 .dept-card--marketing .node-card--head .node-avatar {
   background: var(--color-marketing);
-  color: #ffffff;
 }
 .dept-card--marketing .node-card:hover {
   border-color: var(--color-marketing);
@@ -770,7 +889,6 @@ body {
 }
 .dept-card--admin .node-avatar {
   background: var(--color-admin-soft);
-  color: var(--color-admin-dark);
 }
 .dept-card--admin .node-card--head {
   background: var(--color-admin-soft);
@@ -778,7 +896,6 @@ body {
 }
 .dept-card--admin .node-card--head .node-avatar {
   background: var(--color-admin);
-  color: #ffffff;
 }
 .dept-card--admin .node-card:hover {
   border-color: var(--color-admin);
@@ -793,7 +910,6 @@ body {
 }
 .node-card--graphic .node-avatar {
   background: #27272a !important;
-  color: #ffffff !important;
   border: 1px solid rgba(255, 255, 255, 0.22);
 }
 .node-card--graphic .node-role {
@@ -818,13 +934,15 @@ body {
 .dept-card--audit .node-role {
   color: var(--color-auditor-dark);
 }
+.dept-card--audit .node-avatar {
+  background: var(--color-auditor-soft);
+}
 .dept-card--audit .node-card--head {
   background: var(--color-auditor-soft);
   border-color: rgba(255, 87, 87, 0.42);
 }
 .dept-card--audit .node-card--head .node-avatar {
   background: var(--color-auditor);
-  color: #ffffff;
 }
 .dept-card--audit .node-card:hover {
   border-color: var(--color-auditor);
@@ -835,13 +953,15 @@ body {
 .dept-card--hr .node-role {
   color: var(--color-hr-dark);
 }
+.dept-card--hr .node-avatar {
+  background: var(--color-hr-soft);
+}
 .dept-card--hr .node-card--head {
   background: var(--color-hr-soft);
   border-color: rgba(255, 117, 31, 0.42);
 }
 .dept-card--hr .node-card--head .node-avatar {
   background: var(--color-hr);
-  color: #ffffff;
 }
 .dept-card--hr .node-card:hover {
   border-color: var(--color-hr);
@@ -886,9 +1006,9 @@ body.compact-mode .node-card {
 }
 
 .sub-team .node-avatar {
-  width: 30px;
-  height: 30px;
-  font-size: 0.7rem;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
   border-radius: 8px;
 }
 
@@ -955,10 +1075,26 @@ body.compact-mode .node-card {
   text-align: center;
   font-size: 0.82rem;
   color: var(--ink-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.footer-owl {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  opacity: 0.6;
+}
+
+.footer-owl.is-broken {
+  display: none;
 }
 
 /* ==========================================================================
-   SLIDE-OVER DETAIL DRAWER (Color-Matched Headers)
+   SLIDE-OVER DETAIL DRAWER (Color-Matched Headers + Owl Emblem)
    ========================================================================== */
 .drawer-backdrop {
   position: fixed;
@@ -1004,6 +1140,25 @@ body.compact-mode .node-card {
   align-items: flex-start;
   justify-content: space-between;
   gap: 14px;
+}
+
+.drawer-header-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.drawer-owl-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 6px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .drawer-header.theme--exec {
@@ -1173,6 +1328,24 @@ body.compact-mode .node-card {
   border-color: var(--color-production);
   background: var(--color-production-soft);
   transform: translateX(3px);
+}
+
+.relation-btn-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.relation-owl {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.relation-owl.is-broken {
+  display: none;
 }
 
 .relation-name {
