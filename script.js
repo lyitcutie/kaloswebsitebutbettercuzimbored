@@ -162,11 +162,11 @@ const PEOPLE = [
     reportsTo: "marlon-aresgado",
     branch: "San Mateo / Production",
     summary:
-      "Operates and maintains printing equipment to produce accurate prints for orders and sportswear.",
+      "Maging kupal habang nag pprint, minsan lutang minsan d mo alam, solid kasama pero sheng sheng pero tropa sya",
     responsibilities: [
-      "Set up, calibrate, and operate printing machines for production runs.",
-      "Check print alignment, color consistency, and material readiness.",
-      "Perform routine printer care and report maintenance needs."
+      "maging kupal sa 8hrs shift",
+      "nag piprint pero kupal parin",
+      "dedma salahat ng ipprint basta ma print nyalang necktape nya"
     ]
   },
   {
