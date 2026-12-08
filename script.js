@@ -17,8 +17,9 @@ const DEPARTMENTS = {
     kicker: "DEPARTMENT",
     name: "PRODUCTION",
     row: "top",
-    themeClass: "dept-panel--production",
+    themeClass: "dept-card--production",
     headerThemeClass: "",
+    drawerTheme: "",
     headTitle: "Production Supervisors (Marlon Aresgado & Angeline Arizobal)",
     branchesCovered: "San Mateo Rizal, Kasiglahan Montalban, Tañong Marikina",
     summary:
@@ -34,8 +35,9 @@ const DEPARTMENTS = {
     kicker: "DEPARTMENT",
     name: "MARKETING",
     row: "top",
-    themeClass: "dept-panel--marketing",
+    themeClass: "dept-card--marketing",
     headerThemeClass: "",
+    drawerTheme: "theme--marketing",
     headTitle: "Marketing Head (Lloyd Espineli)",
     branchesCovered: "San Mateo Rizal, Kasiglahan Montalban, Tañong Marikina",
     summary:
@@ -51,8 +53,9 @@ const DEPARTMENTS = {
     kicker: "DEPARTMENT",
     name: "ADMIN",
     row: "top",
-    themeClass: "dept-panel--admin",
+    themeClass: "dept-card--admin",
     headerThemeClass: "",
+    drawerTheme: "theme--admin",
     headTitle: "Admin Head (Gabriella Mae Dumas)",
     branchesCovered: "San Mateo Rizal, Kasiglahan Montalban, Tañong Marikina",
     summary:
@@ -68,8 +71,9 @@ const DEPARTMENTS = {
     kicker: "DEPARTMENT",
     name: "AUDIT",
     row: "bottom",
-    themeClass: "dept-panel--audit",
+    themeClass: "dept-card--audit",
     headerThemeClass: "header--audit",
+    drawerTheme: "theme--audit",
     headTitle: "Internal Auditor (Rogelio Vilaga)",
     branchesCovered: "San Mateo Rizal, Kasiglahan Montalban, Tañong Marikina",
     summary:
@@ -85,8 +89,9 @@ const DEPARTMENTS = {
     kicker: "DEPARTMENT",
     name: "HUMAN RESOURCES",
     row: "bottom",
-    themeClass: "dept-panel--hr",
+    themeClass: "dept-card--hr",
     headerThemeClass: "header--hr",
+    drawerTheme: "theme--hr",
     headTitle: "HR Admin (Emily Rose Junio)",
     branchesCovered: "San Mateo Rizal, Kasiglahan Montalban, Tañong Marikina",
     summary:
@@ -359,7 +364,7 @@ const PEOPLE = [
       "Align marketing activities with trading group and branch goals."
     ]
   },
- {
+  {
     id: "trixie-allyza-barja",
     name: "Trixie Allyza Barja",
     role: "MARKETING STAFF",
@@ -390,7 +395,7 @@ const PEOPLE = [
       "Track campaign tasks, outreach, and promotional materials.",
       "Coordinate with team members on marketing schedules."
     ]
-},
+  },
 
   // ADMIN DEPARTMENT (Includes Sales Admins, Graphic Artists, and Page Admins under Admin Head)
   {
@@ -592,7 +597,7 @@ const collapseAllBtn = document.getElementById("collapseAllBtn");
 
 const detailBackdrop = document.getElementById("detailBackdrop");
 const detailModal = document.getElementById("detailModal");
-const detailModalHeader = detailModal.querySelector(".detail-modal-header");
+const detailModalHeader = detailModal.querySelector(".drawer-header");
 const closeModalBtn = document.getElementById("closeModalBtn");
 const modalEyebrow = document.getElementById("modalEyebrow");
 const modalTitle = document.getElementById("modalTitle");
@@ -611,57 +616,70 @@ function getDepartmentMembers(deptId) {
   return PEOPLE.filter((p) => p.department === deptId);
 }
 
-function createPersonCard(person, extraClasses = []) {
+function getInitials(name) {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function createPersonNode(person, extraClasses = []) {
   const btn = document.createElement("button");
   btn.type = "button";
-  btn.className = ["person-card", `person-card--${person.tier}`, ...extraClasses]
+  btn.className = ["node-card", `node-card--${person.tier}`, ...extraClasses]
     .filter(Boolean)
     .join(" ");
   btn.dataset.personId = person.id;
   btn.setAttribute("aria-label", `${person.name}, ${person.role}. Click for details.`);
 
   const directReports = getDirectReports(person.id);
-  const subtagText =
+  const metaText =
     directReports.length > 0
       ? `${directReports.length} direct ${directReports.length === 1 ? "report" : "reports"}`
       : person.department || "Executive";
 
   btn.innerHTML = `
-    <span class="person-role">${escapeHtml(person.role)}</span>
-    <span class="person-name">${escapeHtml(person.name)}</span>
-    <span class="person-subtag">${escapeHtml(subtagText)}</span>
+    <div class="node-avatar" aria-hidden="true">${escapeHtml(getInitials(person.name))}</div>
+    <div class="node-info">
+      <span class="node-role">${escapeHtml(person.role)}</span>
+      <span class="node-name">${escapeHtml(person.name)}</span>
+      <span class="node-meta">${escapeHtml(metaText)}</span>
+    </div>
+    <span class="node-chevron" aria-hidden="true">&rsaquo;</span>
   `;
 
   btn.addEventListener("click", () => openPersonModal(person.id));
   return btn;
 }
 
-function createArrow(compact = false) {
-  const arrow = document.createElement("div");
-  arrow.className = compact ? "arrow-down compact-arrow" : "arrow-down";
-  arrow.setAttribute("aria-hidden", "true");
-  arrow.textContent = "↓";
-  return arrow;
+function createConnector(compact = false) {
+  const line = document.createElement("div");
+  line.className = compact ? "tree-connector compact-line" : "tree-connector";
+  line.setAttribute("aria-hidden", "true");
+  return line;
 }
 
-function buildDepartmentPanel(deptId) {
+function buildDepartmentCard(deptId, staggerIndex = 0) {
   const dept = DEPARTMENTS[deptId];
-  const panel = document.createElement("section");
-  panel.className = `dept-panel ${dept.themeClass}`;
-  panel.dataset.deptId = dept.id;
+  const members = getDepartmentMembers(deptId);
+  const card = document.createElement("section");
+  card.className = `dept-card ${dept.themeClass}`;
+  card.dataset.deptId = dept.id;
+  card.style.setProperty("--stagger", staggerIndex);
 
   if (state.collapsedDepts.has(dept.id)) {
-    panel.classList.add("collapsed");
+    card.classList.add("collapsed");
   }
 
   const headerBtn = document.createElement("button");
   headerBtn.type = "button";
-  headerBtn.className = "dept-header-btn";
+  headerBtn.className = "dept-header";
   headerBtn.setAttribute("aria-label", `${dept.kicker} ${dept.name}. Click to view department details.`);
   headerBtn.innerHTML = `
-    <span class="dept-kicker">${escapeHtml(dept.kicker)}</span>
-    <span class="dept-name">${escapeHtml(dept.name)}</span>
-    <span class="dept-hint">Click for Department Details</span>
+    <div class="dept-header-left">
+      <span class="dept-kicker">${escapeHtml(dept.kicker)}</span>
+      <span class="dept-name">${escapeHtml(dept.name)}</span>
+    </div>
+    <span class="dept-badge-count">${members.length} ${members.length === 1 ? "Member" : "Members"}</span>
   `;
   headerBtn.addEventListener("click", () => openDepartmentModal(dept.id));
 
@@ -669,58 +687,55 @@ function buildDepartmentPanel(deptId) {
   body.className = "dept-body";
 
   if (deptId === "PRODUCTION") {
-    // Two side-by-side supervisory branches under Production:
-    // Left: SUPERVISOR (Marlon Aresgado) + his direct reports
-    // Right: SUPERVISOR II (Angeline Arizobal) + her direct reports
-    const branchesWrap = document.createElement("div");
-    branchesWrap.className = "production-branches";
+    const split = document.createElement("div");
+    split.className = "production-split";
 
     const sup1Branch = document.createElement("div");
-    sup1Branch.className = "sub-branch";
+    sup1Branch.className = "sub-team";
     const sup1 = getPersonById("marlon-aresgado");
-    sup1Branch.appendChild(createPersonCard(sup1));
+    sup1Branch.appendChild(createPersonNode(sup1));
     getDirectReports(sup1.id).forEach((member) => {
-      sup1Branch.appendChild(createArrow(true));
-      sup1Branch.appendChild(createPersonCard(member));
+      sup1Branch.appendChild(createConnector(true));
+      sup1Branch.appendChild(createPersonNode(member));
     });
 
     const sup2Branch = document.createElement("div");
-    sup2Branch.className = "sub-branch";
+    sup2Branch.className = "sub-team";
     const sup2 = getPersonById("angeline-arizobal");
-    sup2Branch.appendChild(createPersonCard(sup2));
+    sup2Branch.appendChild(createPersonNode(sup2));
     getDirectReports(sup2.id).forEach((member) => {
-      sup2Branch.appendChild(createArrow(true));
-      sup2Branch.appendChild(createPersonCard(member));
+      sup2Branch.appendChild(createConnector(true));
+      sup2Branch.appendChild(createPersonNode(member));
     });
 
-    branchesWrap.appendChild(sup1Branch);
-    branchesWrap.appendChild(sup2Branch);
-    body.appendChild(branchesWrap);
+    split.appendChild(sup1Branch);
+    split.appendChild(sup2Branch);
+    body.appendChild(split);
   } else if (deptId === "MARKETING") {
     const head = getPersonById("lloyd-espineli");
-    body.appendChild(createPersonCard(head));
+    body.appendChild(createPersonNode(head));
     getDirectReports(head.id).forEach((member) => {
-      body.appendChild(createArrow(true));
-      body.appendChild(createPersonCard(member));
+      body.appendChild(createConnector(true));
+      body.appendChild(createPersonNode(member));
     });
   } else if (deptId === "ADMIN") {
     const head = getPersonById("gabriella-mae-dumas");
-    body.appendChild(createPersonCard(head));
+    body.appendChild(createPersonNode(head));
     getDirectReports(head.id).forEach((member) => {
-      body.appendChild(createArrow(true));
-      body.appendChild(createPersonCard(member));
+      body.appendChild(createConnector(true));
+      body.appendChild(createPersonNode(member));
     });
   } else if (deptId === "AUDIT") {
     const auditor = getPersonById("rogelio-vilaga");
-    body.appendChild(createPersonCard(auditor));
+    body.appendChild(createPersonNode(auditor));
   } else if (deptId === "HUMAN RESOURCES") {
     const hrAdmin = getPersonById("emily-rose-junio");
-    body.appendChild(createPersonCard(hrAdmin));
+    body.appendChild(createPersonNode(hrAdmin));
   }
 
-  panel.appendChild(headerBtn);
-  panel.appendChild(body);
-  return panel;
+  card.appendChild(headerBtn);
+  card.appendChild(body);
+  return card;
 }
 
 function renderOrgChart() {
@@ -730,19 +745,21 @@ function renderOrgChart() {
   const showExec = selectedDept === "ALL";
 
   if (showExec) {
-    const execTier = document.createElement("div");
-    execTier.className = "exec-tier";
+    const execStack = document.createElement("div");
+    execStack.className = "exec-stack";
 
     const owner = getPersonById("jinky-derpo");
     const gm = getPersonById("lawrence-derpo");
 
-    execTier.appendChild(createPersonCard(owner, ["person-card--exec"]));
-    execTier.appendChild(createArrow(false));
-    execTier.appendChild(createPersonCard(gm, ["person-card--exec"]));
-    execTier.appendChild(createArrow(false));
+    execStack.appendChild(createPersonNode(owner, ["node-card--exec"]));
+    execStack.appendChild(createConnector(false));
+    execStack.appendChild(createPersonNode(gm, ["node-card--exec"]));
+    execStack.appendChild(createConnector(false));
 
-    orgChartRoot.appendChild(execTier);
+    orgChartRoot.appendChild(execStack);
   }
+
+  let staggerCounter = 0;
 
   const topDeptIds = ["PRODUCTION", "MARKETING", "ADMIN"].filter(
     (id) => selectedDept === "ALL" || selectedDept === id
@@ -751,7 +768,9 @@ function renderOrgChart() {
   if (topDeptIds.length > 0) {
     const topGrid = document.createElement("div");
     topGrid.className = "top-depts-grid";
-    topDeptIds.forEach((id) => topGrid.appendChild(buildDepartmentPanel(id)));
+    topDeptIds.forEach((id) => {
+      topGrid.appendChild(buildDepartmentCard(id, staggerCounter++));
+    });
     orgChartRoot.appendChild(topGrid);
   }
 
@@ -760,15 +779,17 @@ function renderOrgChart() {
   );
 
   if (bottomDeptIds.length > 0) {
-    const gmConnector = document.createElement("div");
-    gmConnector.className = "gm-direct-branch";
-    gmConnector.innerHTML = `<div class="gm-direct-label">DIRECTLY UNDER GENERAL MANAGER (LAWRENCE C. DERPO)</div>`;
-    gmConnector.appendChild(createArrow(false));
-    orgChartRoot.appendChild(gmConnector);
+    const gmBridge = document.createElement("div");
+    gmBridge.className = "gm-direct-bridge";
+    gmBridge.innerHTML = `<span class="gm-direct-pill">Directly Under General Manager • Lawrence C. Derpo</span>`;
+    gmBridge.appendChild(createConnector(false));
+    orgChartRoot.appendChild(gmBridge);
 
     const bottomGrid = document.createElement("div");
     bottomGrid.className = "bottom-depts-grid";
-    bottomDeptIds.forEach((id) => bottomGrid.appendChild(buildDepartmentPanel(id)));
+    bottomDeptIds.forEach((id) => {
+      bottomGrid.appendChild(buildDepartmentCard(id, staggerCounter++));
+    });
     orgChartRoot.appendChild(bottomGrid);
   }
 
@@ -777,19 +798,22 @@ function renderOrgChart() {
 
 function applySearchHighlight() {
   const query = state.search.trim().toLowerCase();
-  const cards = orgChartRoot.querySelectorAll(".person-card");
+  const nodes = orgChartRoot.querySelectorAll(".node-card");
+
+  const existingBanner = orgChartRoot.querySelector(".empty-search-banner");
+  if (existingBanner) existingBanner.remove();
 
   if (!query) {
-    cards.forEach((card) => {
-      card.classList.remove("is-match", "is-dimmed");
+    nodes.forEach((node) => {
+      node.classList.remove("is-match", "is-dimmed");
     });
     return;
   }
 
   let matchCount = 0;
 
-  cards.forEach((card) => {
-    const person = getPersonById(card.dataset.personId);
+  nodes.forEach((node) => {
+    const person = getPersonById(node.dataset.personId);
     if (!person) return;
 
     const haystack = [
@@ -801,38 +825,33 @@ function applySearchHighlight() {
       .join(" ")
       .toLowerCase();
 
-    const isMatch = haystack.includes(query);
-    if (isMatch) {
+    if (haystack.includes(query)) {
       matchCount += 1;
-      card.classList.add("is-match");
-      card.classList.remove("is-dimmed");
-      const parentPanel = card.closest(".dept-panel");
-      if (parentPanel) {
-        parentPanel.classList.remove("collapsed");
+      node.classList.add("is-match");
+      node.classList.remove("is-dimmed");
+      const parentCard = node.closest(".dept-card");
+      if (parentCard) {
+        parentCard.classList.remove("collapsed");
       }
     } else {
-      card.classList.remove("is-match");
-      card.classList.add("is-dimmed");
+      node.classList.remove("is-match");
+      node.classList.add("is-dimmed");
     }
   });
 
-  // If no card matched at all, show a subtle notice at the top of the chart
-  const existingNotice = orgChartRoot.querySelector(".empty-filter-state");
-  if (existingNotice) existingNotice.remove();
-
   if (matchCount === 0) {
-    const notice = document.createElement("div");
-    notice.className = "empty-filter-state";
-    notice.textContent = `No matching person or role found for "${state.search}".`;
-    orgChartRoot.prepend(notice);
+    const banner = document.createElement("div");
+    banner.className = "empty-search-banner";
+    banner.textContent = `No matching person or role found for "${state.search}".`;
+    orgChartRoot.prepend(banner);
   }
 }
 
 /* ==========================================================================
-   MODAL / DRAWER FOR DEPARTMENT & PERSON DETAILS
+   DRAWER FOR DEPARTMENT & PERSON DETAILS
    ========================================================================== */
-function setModalHeaderTheme(themeClass = "") {
-  detailModalHeader.className = "detail-modal-header";
+function setDrawerTheme(themeClass = "") {
+  detailModalHeader.className = "drawer-header";
   if (themeClass) {
     detailModalHeader.classList.add(themeClass);
   }
@@ -843,7 +862,7 @@ function openDepartmentModal(deptId) {
   if (!dept) return;
 
   const members = getDepartmentMembers(deptId);
-  setModalHeaderTheme(dept.headerThemeClass);
+  setDrawerTheme(dept.drawerTheme);
 
   modalEyebrow.textContent = "DEPARTMENT DETAILS";
   modalTitle.textContent = dept.name;
@@ -852,12 +871,12 @@ function openDepartmentModal(deptId) {
   const membersHtml = members
     .map(
       (m) => `
-      <button type="button" class="linked-item-btn" data-open-person="${m.id}">
+      <button type="button" class="relation-btn" data-open-person="${m.id}">
         <div>
-          <div class="linked-item-name">${escapeHtml(m.name)}</div>
-          <div class="linked-item-role">${escapeHtml(m.role)}</div>
+          <div class="relation-name">${escapeHtml(m.name)}</div>
+          <div class="relation-role">${escapeHtml(m.role)}</div>
         </div>
-        <span class="linked-item-arrow">View &rarr;</span>
+        <span class="relation-arrow">View &rarr;</span>
       </button>
     `
     )
@@ -868,35 +887,35 @@ function openDepartmentModal(deptId) {
     .join("");
 
   modalBody.innerHTML = `
-    <div class="info-grid">
-      <div class="info-tile">
-        <div class="info-tile-label">Total Members</div>
-        <div class="info-tile-value">${members.length} ${members.length === 1 ? "Person" : "People"}</div>
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-label">Total Members</div>
+        <div class="stat-value">${members.length} ${members.length === 1 ? "Person" : "People"}</div>
       </div>
-      <div class="info-tile">
-        <div class="info-tile-label">Branch Coverage</div>
-        <div class="info-tile-value">${escapeHtml(dept.branchesCovered)}</div>
+      <div class="stat-box">
+        <div class="stat-label">Branch Coverage</div>
+        <div class="stat-value">${escapeHtml(dept.branchesCovered)}</div>
       </div>
     </div>
 
     <div>
-      <h3 class="detail-section-title">Overview</h3>
-      <p class="detail-desc">${escapeHtml(dept.summary)}</p>
+      <h3 class="section-heading">Overview</h3>
+      <p class="section-copy">${escapeHtml(dept.summary)}</p>
     </div>
 
     <div>
-      <h3 class="detail-section-title">Key Responsibilities</h3>
-      <ul class="duty-list">${dutiesHtml}</ul>
+      <h3 class="section-heading">Key Responsibilities</h3>
+      <ul class="bullet-list">${dutiesHtml}</ul>
     </div>
 
     <div>
-      <h3 class="detail-section-title">Department Roster (Click a Name)</h3>
-      <div class="linked-list">${membersHtml}</div>
+      <h3 class="section-heading">Department Roster (Click a Name)</h3>
+      <div class="relation-list">${membersHtml}</div>
     </div>
   `;
 
-  bindModalPersonLinks();
-  openModal();
+  bindDrawerLinks();
+  openDrawer();
 }
 
 function openPersonModal(personId) {
@@ -904,7 +923,7 @@ function openPersonModal(personId) {
   if (!person) return;
 
   const deptObj = person.department ? DEPARTMENTS[person.department] : null;
-  setModalHeaderTheme(deptObj ? deptObj.headerThemeClass : "");
+  setDrawerTheme(deptObj ? deptObj.drawerTheme : "");
 
   modalEyebrow.textContent = person.department ? `${person.department} MEMBER` : "EXECUTIVE LEADERSHIP";
   modalTitle.textContent = person.name;
@@ -915,41 +934,41 @@ function openPersonModal(personId) {
 
   const supervisorHtml = supervisor
     ? `
-      <button type="button" class="linked-item-btn" data-open-person="${supervisor.id}">
+      <button type="button" class="relation-btn" data-open-person="${supervisor.id}">
         <div>
-          <div class="linked-item-name">${escapeHtml(supervisor.name)}</div>
-          <div class="linked-item-role">${escapeHtml(supervisor.role)}</div>
+          <div class="relation-name">${escapeHtml(supervisor.name)}</div>
+          <div class="relation-role">${escapeHtml(supervisor.role)}</div>
         </div>
-        <span class="linked-item-arrow">View &rarr;</span>
+        <span class="relation-arrow">View &rarr;</span>
       </button>
     `
-    : `<p class="detail-desc">Top of Organizational Chart (Reports to no one)</p>`;
+    : `<p class="section-copy">Top of Organizational Chart (Reports to no one)</p>`;
 
   const reportsHtml =
     directReports.length > 0
       ? directReports
           .map(
             (r) => `
-          <button type="button" class="linked-item-btn" data-open-person="${r.id}">
+          <button type="button" class="relation-btn" data-open-person="${r.id}">
             <div>
-              <div class="linked-item-name">${escapeHtml(r.name)}</div>
-              <div class="linked-item-role">${escapeHtml(r.role)}</div>
+              <div class="relation-name">${escapeHtml(r.name)}</div>
+              <div class="relation-role">${escapeHtml(r.role)}</div>
             </div>
-            <span class="linked-item-arrow">View &rarr;</span>
+            <span class="relation-arrow">View &rarr;</span>
           </button>
         `
           )
           .join("")
-      : `<p class="detail-desc">No direct reports under this role.</p>`;
+      : `<p class="section-copy">No direct reports under this role.</p>`;
 
   const deptButtonHtml = deptObj
     ? `
-      <button type="button" class="linked-item-btn" data-open-dept="${deptObj.id}">
+      <button type="button" class="relation-btn" data-open-dept="${deptObj.id}">
         <div>
-          <div class="linked-item-name">${escapeHtml(deptObj.name)} Department</div>
-          <div class="linked-item-role">View Department Details &amp; Full Roster</div>
+          <div class="relation-name">${escapeHtml(deptObj.name)} Department</div>
+          <div class="relation-role">View Department Details &amp; Full Roster</div>
         </div>
-        <span class="linked-item-arrow">Dept &rarr;</span>
+        <span class="relation-arrow">Dept &rarr;</span>
       </button>
     `
     : "";
@@ -959,52 +978,52 @@ function openPersonModal(personId) {
     .join("");
 
   modalBody.innerHTML = `
-    <div class="info-grid">
-      <div class="info-tile">
-        <div class="info-tile-label">Role / Position</div>
-        <div class="info-tile-value">${escapeHtml(person.role)}</div>
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-label">Role / Position</div>
+        <div class="stat-value">${escapeHtml(person.role)}</div>
       </div>
-      <div class="info-tile">
-        <div class="info-tile-label">Department / Location</div>
-        <div class="info-tile-value">${escapeHtml(person.department || "Executive")} &middot; ${escapeHtml(person.branch || "San Mateo")}</div>
+      <div class="stat-box">
+        <div class="stat-label">Department / Location</div>
+        <div class="stat-value">${escapeHtml(person.department || "Executive")} &middot; ${escapeHtml(person.branch || "San Mateo")}</div>
       </div>
     </div>
 
     <div>
-      <h3 class="detail-section-title">Role Summary</h3>
-      <p class="detail-desc">${escapeHtml(person.summary)}</p>
+      <h3 class="section-heading">Role Summary</h3>
+      <p class="section-copy">${escapeHtml(person.summary)}</p>
     </div>
 
     <div>
-      <h3 class="detail-section-title">Core Duties</h3>
-      <ul class="duty-list">${dutiesHtml}</ul>
+      <h3 class="section-heading">Core Duties</h3>
+      <ul class="bullet-list">${dutiesHtml}</ul>
     </div>
 
     <div>
-      <h3 class="detail-section-title">Reports To</h3>
-      <div class="linked-list">${supervisorHtml}</div>
+      <h3 class="section-heading">Reports To</h3>
+      <div class="relation-list">${supervisorHtml}</div>
     </div>
 
     <div>
-      <h3 class="detail-section-title">Direct Reports (${directReports.length})</h3>
-      <div class="linked-list">${reportsHtml}</div>
+      <h3 class="section-heading">Direct Reports (${directReports.length})</h3>
+      <div class="relation-list">${reportsHtml}</div>
     </div>
 
     ${
       deptObj
         ? `<div>
-            <h3 class="detail-section-title">Department</h3>
-            <div class="linked-list">${deptButtonHtml}</div>
+            <h3 class="section-heading">Department</h3>
+            <div class="relation-list">${deptButtonHtml}</div>
           </div>`
         : ""
     }
   `;
 
-  bindModalPersonLinks();
-  openModal();
+  bindDrawerLinks();
+  openDrawer();
 }
 
-function bindModalPersonLinks() {
+function bindDrawerLinks() {
   modalBody.querySelectorAll("[data-open-person]").forEach((btn) => {
     btn.addEventListener("click", () => {
       openPersonModal(btn.dataset.openPerson);
@@ -1018,13 +1037,13 @@ function bindModalPersonLinks() {
   });
 }
 
-function openModal() {
+function openDrawer() {
   detailBackdrop.classList.add("open");
   detailBackdrop.setAttribute("aria-hidden", "false");
   closeModalBtn.focus();
 }
 
-function closeModal() {
+function closeDrawer() {
   detailBackdrop.classList.remove("open");
   detailBackdrop.setAttribute("aria-hidden", "true");
 }
@@ -1066,17 +1085,17 @@ collapseAllBtn.addEventListener("click", () => {
   document.body.classList.toggle("compact-mode");
 });
 
-closeModalBtn.addEventListener("click", closeModal);
+closeModalBtn.addEventListener("click", closeDrawer);
 
 detailBackdrop.addEventListener("click", (e) => {
   if (e.target === detailBackdrop) {
-    closeModal();
+    closeDrawer();
   }
 });
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && detailBackdrop.classList.contains("open")) {
-    closeModal();
+    closeDrawer();
   }
 });
 
