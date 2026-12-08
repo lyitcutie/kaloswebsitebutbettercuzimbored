@@ -376,7 +376,7 @@ const PEOPLE = [
     ]
   },
   {
-    id: "ma-theresa-franchesca-licup,
+    id: "ma-theresa-franchesca-licup",
     name: "Ma. Theresa Franchesca Licup",
     role: "MARKETING STAFF",
     department: "MARKETING",
