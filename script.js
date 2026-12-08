@@ -162,11 +162,11 @@ const PEOPLE = [
     reportsTo: "marlon-aresgado",
     branch: "San Mateo / Production",
     summary:
-      "Maging kupal habang nag pprint, minsan lutang minsan d mo alam, solid kasama pero sheng sheng pero tropa sya",
+      "Operates and maintains printing equipment to produce accurate prints for orders and sportswear.",
     responsibilities: [
-      "maging kupal sa 8hrs shift",
-      "nag piprint pero kupal parin",
-      "dedma salahat ng ipprint basta ma print nyalang necktape nya"
+      "Set up, calibrate, and operate printing machines for production runs.",
+      "Check print alignment, color consistency, and material readiness.",
+      "Perform routine printer care and report maintenance needs."
     ]
   },
   {
@@ -174,9 +174,9 @@ const PEOPLE = [
     name: "JERVIE BELTRAN",
     role: "Q.A/BRANCH COORDINATOR",
     department: "PRODUCTION",
-    prodGroup: "sup1",
+    prodGroup: "sup2",
     tier: "staff",
-    reportsTo: "marlon-aresgado",
+    reportsTo: "angeline-arizobal",
     branch: "San Mateo / Branches",
     summary:
       "Handles quality assurance checks and coordinates operational items between production and branches.",
@@ -191,9 +191,9 @@ const PEOPLE = [
     name: "IMELDA VILAGA",
     role: "QUALITY ASSURANCE",
     department: "PRODUCTION",
-    prodGroup: "sup1",
+    prodGroup: "sup2",
     tier: "staff",
-    reportsTo: "marlon-aresgado",
+    reportsTo: "angeline-arizobal",
     branch: "San Mateo / Production",
     summary:
       "Performs quality assurance inspections to verify that garments and outputs meet standards before release.",
@@ -295,12 +295,12 @@ const PEOPLE = [
     name: "JOSHUA BANAJOS",
     role: "STAFF",
     department: "PRODUCTION",
-    prodGroup: "sup2",
+    prodGroup: "sup1",
     tier: "staff",
-    reportsTo: "angeline-arizobal",
+    reportsTo: "marlon-aresgado",
     branch: "San Mateo / Production",
     summary:
-      "Production staff member supporting daily operational and floor tasks under Supervisor II Angeline Arizobal.",
+      "Production staff member supporting daily operational and floor tasks under Supervisor Marlon Aresgado.",
     responsibilities: [
       "Assist with daily production floor tasks, sorting, and handling.",
       "Follow supervisor instructions and safety/quality standards.",
@@ -312,9 +312,9 @@ const PEOPLE = [
     name: "EDELSON ALFANO",
     role: "STAFF",
     department: "PRODUCTION",
-    prodGroup: "sup2",
+    prodGroup: "sup1",
     tier: "staff",
-    reportsTo: "angeline-arizobal",
+    reportsTo: "marlon-aresgado",
     branch: "San Mateo / Production",
     summary:
       "Production staff member supporting material handling, workflow tasks, and daily operations.",
@@ -329,9 +329,9 @@ const PEOPLE = [
     name: "RAYBOY ADORA",
     role: "STAFF",
     department: "PRODUCTION",
-    prodGroup: "sup2",
+    prodGroup: "sup1",
     tier: "staff",
-    reportsTo: "angeline-arizobal",
+    reportsTo: "marlon-aresgado",
     branch: "San Mateo / Production",
     summary:
       "Production staff member supporting daily production tasks and floor operations.",
@@ -654,8 +654,8 @@ function buildDepartmentPanel(deptId) {
 
   if (deptId === "PRODUCTION") {
     // Two side-by-side supervisory branches under Production:
-    // Left: SUPERVISOR (Marlon Aresgado) + his 6 direct reports
-    // Right: SUPERVISOR II (Angeline Arizobal) + her 4 direct reports
+    // Left: SUPERVISOR (Marlon Aresgado) + his direct reports
+    // Right: SUPERVISOR II (Angeline Arizobal) + her direct reports
     const branchesWrap = document.createElement("div");
     branchesWrap.className = "production-branches";
 
@@ -744,9 +744,12 @@ function renderOrgChart() {
   );
 
   if (bottomDeptIds.length > 0) {
-    if (selectedDept === "ALL") {
-      orgChartRoot.appendChild(createArrow(false));
-    }
+    const gmConnector = document.createElement("div");
+    gmConnector.className = "gm-direct-branch";
+    gmConnector.innerHTML = `<div class="gm-direct-label">DIRECTLY UNDER GENERAL MANAGER (LAWRENCE C. DERPO)</div>`;
+    gmConnector.appendChild(createArrow(false));
+    orgChartRoot.appendChild(gmConnector);
+
     const bottomGrid = document.createElement("div");
     bottomGrid.className = "bottom-depts-grid";
     bottomDeptIds.forEach((id) => bottomGrid.appendChild(buildDepartmentPanel(id)));
