@@ -19,7 +19,7 @@ const DEPARTMENTS = {
     row: "top",
     themeClass: "dept-card--production",
     headerThemeClass: "",
-    drawerTheme: "",
+    drawerTheme: "theme--production",
     headTitle: "Production Supervisors (Marlon Aresgado & Angeline Arizobal)",
     branchesCovered: "San Mateo Rizal, Kasiglahan Montalban, Tañong Marikina",
     summary:
@@ -105,7 +105,7 @@ const DEPARTMENTS = {
 };
 
 const PEOPLE = [
-  // Executive Leadership
+  // Executive Leadership (Dark Blue #001650)
   {
     id: "jinky-derpo",
     name: "Jinky M. Derpo",
@@ -347,7 +347,7 @@ const PEOPLE = [
     ]
   },
 
-  // MARKETING DEPARTMENT
+  // MARKETING DEPARTMENT (Dark Red #850000)
   {
     id: "lloyd-espineli",
     name: "Lloyd Espineli",
@@ -397,7 +397,7 @@ const PEOPLE = [
     ]
   },
 
-  // ADMIN DEPARTMENT (Includes Sales Admins, Graphic Artists, and Page Admins under Admin Head)
+  // ADMIN DEPARTMENT (Magenta #cb6ce6; Graphic Artists Black #000000)
   {
     id: "gabriella-mae-dumas",
     name: "Gabriella Mae Dumas",
@@ -483,7 +483,7 @@ const PEOPLE = [
     name: "Ryan Ramos",
     role: "GRAPHIC ARTIST",
     department: "ADMIN",
-    tier: "staff",
+    tier: "graphic",
     reportsTo: "gabriella-mae-dumas",
     branch: "San Mateo / Admin",
     summary:
@@ -499,7 +499,7 @@ const PEOPLE = [
     name: "Austin Nikko Rey",
     role: "GRAPHIC ARTIST",
     department: "ADMIN",
-    tier: "staff",
+    tier: "graphic",
     reportsTo: "gabriella-mae-dumas",
     branch: "San Mateo / Admin",
     summary:
@@ -543,7 +543,7 @@ const PEOPLE = [
     ]
   },
 
-  // AUDIT DEPARTMENT
+  // AUDIT DEPARTMENT (Coral Red #ff5757)
   {
     id: "rogelio-vilaga",
     name: "Rogelio Vilaga",
@@ -561,7 +561,7 @@ const PEOPLE = [
     ]
   },
 
-  // HUMAN RESOURCES DEPARTMENT
+  // HUMAN RESOURCES DEPARTMENT (Salmon #ff751f)
   {
     id: "emily-rose-junio",
     name: "Emily Rose Junio",
@@ -923,7 +923,15 @@ function openPersonModal(personId) {
   if (!person) return;
 
   const deptObj = person.department ? DEPARTMENTS[person.department] : null;
-  setDrawerTheme(deptObj ? deptObj.drawerTheme : "");
+
+  // Apply custom header color: Graphic Artist (#000000), Owner/GM (#001650), or Department color
+  if (person.tier === "graphic") {
+    setDrawerTheme("theme--graphic");
+  } else if (!deptObj) {
+    setDrawerTheme("theme--exec");
+  } else {
+    setDrawerTheme(deptObj.drawerTheme);
+  }
 
   modalEyebrow.textContent = person.department ? `${person.department} MEMBER` : "EXECUTIVE LEADERSHIP";
   modalTitle.textContent = person.name;
