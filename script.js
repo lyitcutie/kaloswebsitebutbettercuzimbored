@@ -359,7 +359,7 @@ const PEOPLE = [
       "Align marketing activities with trading group and branch goals."
     ]
   },
-  {
+ {
     id: "trixie-allyza-barja",
     name: "Trixie Allyza Barja",
     role: "MARKETING STAFF",
@@ -375,6 +375,22 @@ const PEOPLE = [
       "Coordinate with team members on marketing schedules."
     ]
   },
+  {
+    id: "ma-theresa-franchesca-licup,
+    name: "Ma. Theresa Franchesca Licup",
+    role: "MARKETING STAFF",
+    department: "MARKETING",
+    tier: "staff",
+    reportsTo: "lloyd-espineli",
+    branch: "San Mateo / Marketing",
+    summary:
+      "duo sila ni trixie kapag mag kasama unstopable",
+    responsibilities: [
+      "Assist in planning and rolling out marketing promotions.",
+      "Track campaign tasks, outreach, and promotional materials.",
+      "Coordinate with team members on marketing schedules."
+    ]
+},
 
   // ADMIN DEPARTMENT (Includes Sales Admins, Graphic Artists, and Page Admins under Admin Head)
   {
