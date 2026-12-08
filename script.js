@@ -170,37 +170,54 @@ const PEOPLE = [
     ]
   },
   {
-    id: "jervie-beltran",
-    name: "JERVIE BELTRAN",
-    role: "Q.A/BRANCH COORDINATOR",
+    id: "joshua-banajos",
+    name: "JOSHUA BANAJOS",
+    role: "STAFF",
     department: "PRODUCTION",
-    prodGroup: "sup2",
+    prodGroup: "sup1",
     tier: "staff",
-    reportsTo: "angeline-arizobal",
-    branch: "San Mateo / Branches",
+    reportsTo: "marlon-aresgado",
+    branch: "San Mateo / Production",
     summary:
-      "Handles quality assurance checks and coordinates operational items between production and branches.",
+      "Production staff member supporting daily operational and floor tasks under Supervisor Marlon Aresgado.",
     responsibilities: [
-      "Inspect materials and finished items for quality assurance compliance.",
-      "Coordinate transfers, schedules, and updates across branches.",
-      "Flag defects or bottlenecks early to prevent delays."
+      "Assist with daily production floor tasks, sorting, and handling.",
+      "Follow supervisor instructions and safety/quality standards.",
+      "Support timely completion of daily production goals."
     ]
   },
   {
-    id: "imelda-vilaga",
-    name: "IMELDA VILAGA",
-    role: "QUALITY ASSURANCE",
+    id: "edelson-alfano",
+    name: "EDELSON ALFANO",
+    role: "STAFF",
     department: "PRODUCTION",
-    prodGroup: "sup2",
+    prodGroup: "sup1",
     tier: "staff",
-    reportsTo: "angeline-arizobal",
+    reportsTo: "marlon-aresgado",
     branch: "San Mateo / Production",
     summary:
-      "Performs quality assurance inspections to verify that garments and outputs meet standards before release.",
+      "Production staff member supporting material handling, workflow tasks, and daily operations.",
     responsibilities: [
-      "Check stitching, print placement, sizing, and overall finish.",
-      "Separate rejects or items needing rework for correction.",
-      "Help maintain consistent quality standards across production batches."
+      "Carry out assigned production and floor support duties.",
+      "Maintain accuracy and care when handling materials and orders.",
+      "Coordinate with team members to meet daily targets."
+    ]
+  },
+  {
+    id: "rayboy-adora",
+    name: "RAYBOY ADORA",
+    role: "STAFF",
+    department: "PRODUCTION",
+    prodGroup: "sup1",
+    tier: "staff",
+    reportsTo: "marlon-aresgado",
+    branch: "San Mateo / Production",
+    summary:
+      "Production staff member supporting daily production tasks and floor operations.",
+    responsibilities: [
+      "Perform assigned production tasks efficiently and reliably.",
+      "Support order preparation, sorting, and floor movement.",
+      "Uphold workplace standards under Supervisor II."
     ]
   },
   {
@@ -291,54 +308,37 @@ const PEOPLE = [
     ]
   },
   {
-    id: "joshua-banajos",
-    name: "JOSHUA BANAJOS",
-    role: "STAFF",
+    id: "jervie-beltran",
+    name: "JERVIE BELTRAN",
+    role: "Q.A/BRANCH COORDINATOR",
     department: "PRODUCTION",
-    prodGroup: "sup1",
+    prodGroup: "sup2",
     tier: "staff",
-    reportsTo: "marlon-aresgado",
-    branch: "San Mateo / Production",
+    reportsTo: "angeline-arizobal",
+    branch: "San Mateo / Branches",
     summary:
-      "Production staff member supporting daily operational and floor tasks under Supervisor Marlon Aresgado.",
+      "Handles quality assurance checks and coordinates operational items between production and branches.",
     responsibilities: [
-      "Assist with daily production floor tasks, sorting, and handling.",
-      "Follow supervisor instructions and safety/quality standards.",
-      "Support timely completion of daily production goals."
+      "Inspect materials and finished items for quality assurance compliance.",
+      "Coordinate transfers, schedules, and updates across branches.",
+      "Flag defects or bottlenecks early to prevent delays."
     ]
   },
   {
-    id: "edelson-alfano",
-    name: "EDELSON ALFANO",
-    role: "STAFF",
+    id: "imelda-vilaga",
+    name: "IMELDA VILAGA",
+    role: "QUALITY ASSURANCE",
     department: "PRODUCTION",
-    prodGroup: "sup1",
+    prodGroup: "sup2",
     tier: "staff",
-    reportsTo: "marlon-aresgado",
+    reportsTo: "angeline-arizobal",
     branch: "San Mateo / Production",
     summary:
-      "Production staff member supporting material handling, workflow tasks, and daily operations.",
+      "Performs quality assurance inspections to verify that garments and outputs meet standards before release.",
     responsibilities: [
-      "Carry out assigned production and floor support duties.",
-      "Maintain accuracy and care when handling materials and orders.",
-      "Coordinate with team members to meet daily targets."
-    ]
-  },
-  {
-    id: "rayboy-adora",
-    name: "RAYBOY ADORA",
-    role: "STAFF",
-    department: "PRODUCTION",
-    prodGroup: "sup1",
-    tier: "staff",
-    reportsTo: "marlon-aresgado",
-    branch: "San Mateo / Production",
-    summary:
-      "Production staff member supporting daily production tasks and floor operations.",
-    responsibilities: [
-      "Perform assigned production tasks efficiently and reliably.",
-      "Support order preparation, sorting, and floor movement.",
-      "Uphold workplace standards under Supervisor II."
+      "Check stitching, print placement, sizing, and overall finish.",
+      "Separate rejects or items needing rework for correction.",
+      "Help maintain consistent quality standards across production batches."
     ]
   },
 
