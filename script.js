@@ -3,6 +3,8 @@
    Click any department for department details, or any person for role details.
    ========================================================================== */
 
+const OWL_ICON_SRC = "owl-icon.png";
+
 const BRANCHES = [
   "KALOSPH",
   "SAN MATEO RIZAL",
@@ -20,6 +22,7 @@ const DEPARTMENTS = {
     themeClass: "dept-card--production",
     headerThemeClass: "",
     drawerTheme: "theme--production",
+    owlClass: "owl-production",
     headTitle: "Production Supervisors (Marlon Aresgado & Angeline Arizobal)",
     branchesCovered: "San Mateo Rizal, Kasiglahan Montalban, Tañong Marikina",
     summary:
@@ -38,6 +41,7 @@ const DEPARTMENTS = {
     themeClass: "dept-card--marketing",
     headerThemeClass: "",
     drawerTheme: "theme--marketing",
+    owlClass: "owl-marketing",
     headTitle: "Marketing Head (Lloyd Espineli)",
     branchesCovered: "San Mateo Rizal, Kasiglahan Montalban, Tañong Marikina",
     summary:
@@ -56,6 +60,7 @@ const DEPARTMENTS = {
     themeClass: "dept-card--admin",
     headerThemeClass: "",
     drawerTheme: "theme--admin",
+    owlClass: "owl-admin",
     headTitle: "Admin Head (Gabriella Mae Dumas)",
     branchesCovered: "San Mateo Rizal, Kasiglahan Montalban, Tañong Marikina",
     summary:
@@ -74,6 +79,7 @@ const DEPARTMENTS = {
     themeClass: "dept-card--audit",
     headerThemeClass: "header--audit",
     drawerTheme: "theme--audit",
+    owlClass: "owl-auditor",
     headTitle: "Internal Auditor (Rogelio Vilaga)",
     branchesCovered: "San Mateo Rizal, Kasiglahan Montalban, Tañong Marikina",
     summary:
@@ -92,6 +98,7 @@ const DEPARTMENTS = {
     themeClass: "dept-card--hr",
     headerThemeClass: "header--hr",
     drawerTheme: "theme--hr",
+    owlClass: "owl-hr",
     headTitle: "HR Admin (Emily Rose Junio)",
     branchesCovered: "San Mateo Rizal, Kasiglahan Montalban, Tañong Marikina",
     summary:
@@ -598,6 +605,7 @@ const collapseAllBtn = document.getElementById("collapseAllBtn");
 const detailBackdrop = document.getElementById("detailBackdrop");
 const detailModal = document.getElementById("detailModal");
 const detailModalHeader = detailModal.querySelector(".drawer-header");
+const drawerOwlImg = detailModal.querySelector(".emblem-img--drawer");
 const closeModalBtn = document.getElementById("closeModalBtn");
 const modalEyebrow = document.getElementById("modalEyebrow");
 const modalTitle = document.getElementById("modalTitle");
@@ -622,6 +630,27 @@ function getInitials(name) {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
+function getOwlTintClassForPerson(person) {
+  if (person.tier === "graphic") return "owl-white";
+  if (!person.department) return "owl-white";
+  if (person.tier === "supervisor" || person.tier === "head") return "owl-white";
+
+  switch (person.department) {
+    case "PRODUCTION":
+      return "owl-production";
+    case "MARKETING":
+      return "owl-marketing";
+    case "ADMIN":
+      return "owl-admin";
+    case "AUDIT":
+      return "owl-auditor";
+    case "HUMAN RESOURCES":
+      return "owl-hr";
+    default:
+      return "owl-exec";
+  }
+}
+
 function createPersonNode(person, extraClasses = []) {
   const btn = document.createElement("button");
   btn.type = "button";
@@ -635,12 +664,20 @@ function createPersonNode(person, extraClasses = []) {
   const metaText =
     directReports.length > 0
       ? `${directReports.length} direct ${directReports.length === 1 ? "report" : "reports"}`
-      : person.department || "Executive";
+      : `${getInitials(person.name)} • ${person.department || "Executive"}`;
+
+  const owlTint = getOwlTintClassForPerson(person);
 
   btn.innerHTML = `
-    <div class="node-avatar" aria-hidden="true">${escapeHtml(getInitials(person.name))}</div>
+    <div class="node-avatar" aria-hidden="true">
+      <img src="${OWL_ICON_SRC}" alt="" class="emblem-img ${owlTint}" />
+      <span class="emblem-fallback">${escapeHtml(getInitials(person.name))}</span>
+    </div>
     <div class="node-info">
-      <span class="node-role">${escapeHtml(person.role)}</span>
+      <span class="node-role-row">
+        <img src="${OWL_ICON_SRC}" alt="" aria-hidden="true" class="role-owl ${owlTint}" />
+        <span class="node-role">${escapeHtml(person.role)}</span>
+      </span>
       <span class="node-name">${escapeHtml(person.name)}</span>
       <span class="node-meta">${escapeHtml(metaText)}</span>
     </div>
@@ -675,9 +712,15 @@ function buildDepartmentCard(deptId, staggerIndex = 0) {
   headerBtn.className = "dept-header";
   headerBtn.setAttribute("aria-label", `${dept.kicker} ${dept.name}. Click to view department details.`);
   headerBtn.innerHTML = `
-    <div class="dept-header-left">
-      <span class="dept-kicker">${escapeHtml(dept.kicker)}</span>
-      <span class="dept-name">${escapeHtml(dept.name)}</span>
+    <div class="dept-header-main">
+      <div class="dept-owl-box" aria-hidden="true">
+        <img src="${OWL_ICON_SRC}" alt="" class="emblem-img owl-white" />
+        <span class="emblem-fallback">${escapeHtml(dept.name.slice(0, 2))}</span>
+      </div>
+      <div class="dept-header-left">
+        <span class="dept-kicker">${escapeHtml(dept.kicker)}</span>
+        <span class="dept-name">${escapeHtml(dept.name)}</span>
+      </div>
     </div>
     <span class="dept-badge-count">${members.length} ${members.length === 1 ? "Member" : "Members"}</span>
   `;
@@ -781,7 +824,12 @@ function renderOrgChart() {
   if (bottomDeptIds.length > 0) {
     const gmBridge = document.createElement("div");
     gmBridge.className = "gm-direct-bridge";
-    gmBridge.innerHTML = `<span class="gm-direct-pill">Directly Under General Manager • Lawrence C. Derpo</span>`;
+    gmBridge.innerHTML = `
+      <span class="gm-direct-pill">
+        <img src="${OWL_ICON_SRC}" alt="" aria-hidden="true" class="mini-owl" />
+        DIRECTLY UNDER GENERAL MANAGER (LAWRENCE C. DERPO)
+      </span>
+    `;
     gmBridge.appendChild(createConnector(false));
     orgChartRoot.appendChild(gmBridge);
 
@@ -793,6 +841,7 @@ function renderOrgChart() {
     orgChartRoot.appendChild(bottomGrid);
   }
 
+  bindImageFallbacks();
   applySearchHighlight();
 }
 
@@ -855,6 +904,9 @@ function setDrawerTheme(themeClass = "") {
   if (themeClass) {
     detailModalHeader.classList.add(themeClass);
   }
+  if (drawerOwlImg) {
+    drawerOwlImg.className = "emblem-img emblem-img--drawer owl-white";
+  }
 }
 
 function openDepartmentModal(deptId) {
@@ -869,17 +921,24 @@ function openDepartmentModal(deptId) {
   modalSubtitle.textContent = dept.headTitle;
 
   const membersHtml = members
-    .map(
-      (m) => `
+    .map((m) => {
+      const mOwlTint =
+        m.tier === "graphic"
+          ? "owl-graphic"
+          : DEPARTMENTS[m.department]?.owlClass || "owl-exec";
+      return `
       <button type="button" class="relation-btn" data-open-person="${m.id}">
-        <div>
-          <div class="relation-name">${escapeHtml(m.name)}</div>
-          <div class="relation-role">${escapeHtml(m.role)}</div>
+        <div class="relation-btn-left">
+          <img src="${OWL_ICON_SRC}" alt="" aria-hidden="true" class="relation-owl ${mOwlTint}" />
+          <div>
+            <div class="relation-name">${escapeHtml(m.name)}</div>
+            <div class="relation-role">${escapeHtml(m.role)}</div>
+          </div>
         </div>
         <span class="relation-arrow">View &rarr;</span>
       </button>
-    `
-    )
+    `;
+    })
     .join("");
 
   const dutiesHtml = dept.responsibilities
@@ -915,6 +974,7 @@ function openDepartmentModal(deptId) {
   `;
 
   bindDrawerLinks();
+  bindImageFallbacks();
   openDrawer();
 }
 
@@ -924,7 +984,6 @@ function openPersonModal(personId) {
 
   const deptObj = person.department ? DEPARTMENTS[person.department] : null;
 
-  // Apply custom header color: Graphic Artist (#000000), Owner/GM (#001650), or Department color
   if (person.tier === "graphic") {
     setDrawerTheme("theme--graphic");
   } else if (!deptObj) {
@@ -943,9 +1002,12 @@ function openPersonModal(personId) {
   const supervisorHtml = supervisor
     ? `
       <button type="button" class="relation-btn" data-open-person="${supervisor.id}">
-        <div>
-          <div class="relation-name">${escapeHtml(supervisor.name)}</div>
-          <div class="relation-role">${escapeHtml(supervisor.role)}</div>
+        <div class="relation-btn-left">
+          <img src="${OWL_ICON_SRC}" alt="" aria-hidden="true" class="relation-owl owl-exec" />
+          <div>
+            <div class="relation-name">${escapeHtml(supervisor.name)}</div>
+            <div class="relation-role">${escapeHtml(supervisor.role)}</div>
+          </div>
         </div>
         <span class="relation-arrow">View &rarr;</span>
       </button>
@@ -955,26 +1017,36 @@ function openPersonModal(personId) {
   const reportsHtml =
     directReports.length > 0
       ? directReports
-          .map(
-            (r) => `
+          .map((r) => {
+            const rOwlTint =
+              r.tier === "graphic"
+                ? "owl-graphic"
+                : DEPARTMENTS[r.department]?.owlClass || "owl-exec";
+            return `
           <button type="button" class="relation-btn" data-open-person="${r.id}">
-            <div>
-              <div class="relation-name">${escapeHtml(r.name)}</div>
-              <div class="relation-role">${escapeHtml(r.role)}</div>
+            <div class="relation-btn-left">
+              <img src="${OWL_ICON_SRC}" alt="" aria-hidden="true" class="relation-owl ${rOwlTint}" />
+              <div>
+                <div class="relation-name">${escapeHtml(r.name)}</div>
+                <div class="relation-role">${escapeHtml(r.role)}</div>
+              </div>
             </div>
             <span class="relation-arrow">View &rarr;</span>
           </button>
-        `
-          )
+        `;
+          })
           .join("")
       : `<p class="section-copy">No direct reports under this role.</p>`;
 
   const deptButtonHtml = deptObj
     ? `
       <button type="button" class="relation-btn" data-open-dept="${deptObj.id}">
-        <div>
-          <div class="relation-name">${escapeHtml(deptObj.name)} Department</div>
-          <div class="relation-role">View Department Details &amp; Full Roster</div>
+        <div class="relation-btn-left">
+          <img src="${OWL_ICON_SRC}" alt="" aria-hidden="true" class="relation-owl ${deptObj.owlClass}" />
+          <div>
+            <div class="relation-name">${escapeHtml(deptObj.name)} Department</div>
+            <div class="relation-role">View Department Details &amp; Full Roster</div>
+          </div>
         </div>
         <span class="relation-arrow">Dept &rarr;</span>
       </button>
@@ -1028,6 +1100,7 @@ function openPersonModal(personId) {
   `;
 
   bindDrawerLinks();
+  bindImageFallbacks();
   openDrawer();
 }
 
@@ -1041,6 +1114,16 @@ function bindDrawerLinks() {
   modalBody.querySelectorAll("[data-open-dept]").forEach((btn) => {
     btn.addEventListener("click", () => {
       openDepartmentModal(btn.dataset.openDept);
+    });
+  });
+}
+
+function bindImageFallbacks() {
+  document.querySelectorAll("img").forEach((img) => {
+    if (img.dataset.fallbackBound) return;
+    img.dataset.fallbackBound = "true";
+    img.addEventListener("error", () => {
+      img.classList.add("is-broken");
     });
   });
 }
@@ -1108,4 +1191,5 @@ document.addEventListener("keydown", (e) => {
 });
 
 // Initial Render
+bindImageFallbacks();
 renderOrgChart();
