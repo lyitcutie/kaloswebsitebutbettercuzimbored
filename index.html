@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KALOSPH Trading Group — San Mateo Org Chart</title>
+  <link rel="icon" type="image/png" href="owl-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -17,7 +18,10 @@
     <header class="app-header">
       <div class="header-top">
         <div class="brand-identity">
-          <div class="brand-badge">K</div>
+          <div class="brand-badge">
+            <img src="owl-icon.png" alt="KALOSPH Owl Emblem" class="emblem-img emblem-img--header" />
+            <span class="emblem-fallback" aria-hidden="true">K</span>
+          </div>
           <div>
             <div class="brand-title-row">
               <span class="brand-name">KALOSPH</span>
@@ -29,6 +33,7 @@
         </div>
 
         <div class="hq-chip">
+          <img src="owl-icon.png" alt="" aria-hidden="true" class="chip-owl" />
           <span class="pulse-dot"></span>
           <span>SAN MATEO HQ</span>
         </div>
@@ -83,6 +88,7 @@
 
     <!-- Minimal Footer -->
     <footer class="app-footer">
+      <img src="owl-icon.png" alt="" aria-hidden="true" class="footer-owl" />
       <span>Click any <strong>Department</strong> header for overview &amp; roster, or click any <strong>Team Member</strong> for role details.</span>
     </footer>
   </div>
@@ -97,10 +103,16 @@
       aria-labelledby="modalTitle"
     >
       <div class="drawer-header">
-        <div class="drawer-header-text">
-          <span id="modalEyebrow" class="drawer-eyebrow">DETAILS</span>
-          <h2 id="modalTitle" class="drawer-title">Title</h2>
-          <p id="modalSubtitle" class="drawer-subtitle"></p>
+        <div class="drawer-header-left">
+          <div class="drawer-owl-badge" aria-hidden="true">
+            <img src="owl-icon.png" alt="" class="emblem-img emblem-img--drawer" />
+            <span class="emblem-fallback">K</span>
+          </div>
+          <div class="drawer-header-text">
+            <span id="modalEyebrow" class="drawer-eyebrow">DETAILS</span>
+            <h2 id="modalTitle" class="drawer-title">Title</h2>
+            <p id="modalSubtitle" class="drawer-subtitle"></p>
+          </div>
         </div>
         <button id="closeModalBtn" type="button" class="drawer-close-btn" aria-label="Close details">
           &times;
