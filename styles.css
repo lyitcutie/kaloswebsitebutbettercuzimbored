@@ -556,6 +556,29 @@ body.compact-mode .person-card {
   font-weight: 700;
 }
 
+/* Direct GM to Audit & Human Resources indicator */
+.gm-direct-branch {
+  width: 100%;
+  max-width: 920px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.gm-direct-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  background: #f1f5f9;
+  border: 1.5px solid var(--ink-primary);
+  border-radius: 4px;
+  padding: 3px 10px;
+  text-align: center;
+}
+
 /* ==========================================================================
    POSTER FOOTER
    ========================================================================== */
@@ -898,4 +921,3 @@ body.compact-mode .person-card {
     padding: 8px;
   }
 }
-```[cite: 3]
