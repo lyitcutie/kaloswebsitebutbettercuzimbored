@@ -398,9 +398,9 @@ const PEOPLE = [
     summary:
       "duo sila ni trixie kapag mag kasama unstopable",
     responsibilities: [
-      "Assist in planning and rolling out marketing promotions.",
-      "Track campaign tasks, outreach, and promotional materials.",
-      "Coordinate with team members on marketing schedules."
+      "Mangupal sa head.",
+      "Malakas trip pag kasama si Trixie.",
+      "Sheng Sheng sya pero maayos naman sya minsan? i think?."
     ]
   },
 
