@@ -568,6 +568,22 @@ const PEOPLE = [
       "Keep page activity aligned with company standards."
     ]
   },
+     {
+    id: "noella-aton",
+    name: "Noella Aton",
+    role: "OJT - MARKETING",
+    department: "OJT",
+    tier: "staff",
+    reportsTo: "lloyd-espineli",
+    branch: "San Mateo",
+    summary:
+      "OJT",
+    responsibilities: [
+      "",
+      "",
+      ""
+    ]
+     },
 
   // AUDIT DEPARTMENT (Coral Red #ff5757)
   {
