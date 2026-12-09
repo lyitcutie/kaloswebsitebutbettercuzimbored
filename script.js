@@ -70,26 +70,6 @@ const DEPARTMENTS = {
       "Manage graphic artists and page admins for visual assets and online pages.",
       "Maintain smooth communication between management, departments, and clients."
     ]
-       },
-  "ON THE JOB TRAINING": {
-    id: "OJT",
-    kicker: "DEPARTMENT",
-    name: "OJT - MARKETING",
-    row: "bottom",
-    themeClass: "dept-card--marketing",
-    headerThemeClass: "",
-    drawerTheme: "theme--marketing",
-    owlClass: "owl-marketing",
-    headTitle: "OJT",
-    branchesCovered: "San Mateo Rizal, Kasiglahan Montalban, Tañong Marikina",
-    summary:
-      "ON THE JOB TRAINING.",
-    responsibilities: [
-      "N/A",
-      "N/A",
-      "N/A"
-    ]
-  }
   },
   AUDIT: {
     id: "AUDIT",
