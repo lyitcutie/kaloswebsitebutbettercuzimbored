@@ -108,6 +108,25 @@ const DEPARTMENTS = {
       "Support staff attendance, policies, and workplace coordination.",
       "Assist leadership and department heads with personnel matters."
     ]
+  },
+  OJT: {
+    id: "OJT",
+    kicker: "DEPARTMENT",
+    name: "OJT (ON-THE-JOB TRAINING)",
+    row: "bottom",
+    themeClass: "dept-card--ojt",
+    headerThemeClass: "header--ojt",
+    drawerTheme: "theme--ojt",
+    owlClass: "owl-ojt",
+    headTitle: "On-the-Job Training Program",
+    branchesCovered: "San Mateo Rizal, Kasiglahan Montalban, Tañong Marikina",
+    summary:
+      "Provides practical workplace training, mentorship, and hands-on learning across departments for student trainees and interns.",
+    responsibilities: [
+      "Guide student trainees through supervised tasks and real-world workflows.",
+      "Track training hours, attendance, evaluations, and school requirements.",
+      "Build foundational skills across operations, admin, design, and support."
+    ]
   }
 };
 
@@ -138,10 +157,10 @@ const PEOPLE = [
     reportsTo: "jinky-derpo",
     branch: "San Mateo / All Branches",
     summary:
-      "General Manager overseeing day-to-day operations across Production, Marketing, Admin, Audit, and Human Resources.",
+      "General Manager overseeing day-to-day operations across Production, Marketing, Admin, Audit, Human Resources, and OJT.",
     responsibilities: [
       "Direct overall daily operations across all departments and branches.",
-      "Align department heads and supervisors with company targets and standards.",
+      "Align department heads, supervisors, and training leads with company targets.",
       "Report operational status and key metrics to the Owner."
     ]
   },
@@ -398,9 +417,9 @@ const PEOPLE = [
     summary:
       "duo sila ni trixie kapag mag kasama unstopable",
     responsibilities: [
-      "Mangupal sa head.",
-      "Malakas trip pag kasama si Trixie.",
-      "Sheng Sheng sya pero maayos naman sya minsan? i think?."
+      "Assist in planning and rolling out marketing promotions.",
+      "Track campaign tasks, outreach, and promotional materials.",
+      "Coordinate with team members on marketing schedules."
     ]
   },
 
@@ -646,6 +665,8 @@ function getOwlTintClassForPerson(person) {
       return "owl-auditor";
     case "HUMAN RESOURCES":
       return "owl-hr";
+    case "OJT":
+      return "owl-ojt";
     default:
       return "owl-exec";
   }
@@ -774,6 +795,18 @@ function buildDepartmentCard(deptId, staggerIndex = 0) {
   } else if (deptId === "HUMAN RESOURCES") {
     const hrAdmin = getPersonById("emily-rose-junio");
     body.appendChild(createPersonNode(hrAdmin));
+  } else if (deptId === "OJT") {
+    if (members.length === 0) {
+      const emptyNote = document.createElement("div");
+      emptyNote.className = "dept-empty-note";
+      emptyNote.textContent = "On-the-Job Training Department — Click header for program details.";
+      body.appendChild(emptyNote);
+    } else {
+      members.forEach((member, idx) => {
+        if (idx > 0) body.appendChild(createConnector(true));
+        body.appendChild(createPersonNode(member));
+      });
+    }
   }
 
   card.appendChild(headerBtn);
@@ -817,7 +850,7 @@ function renderOrgChart() {
     orgChartRoot.appendChild(topGrid);
   }
 
-  const bottomDeptIds = ["AUDIT", "HUMAN RESOURCES"].filter(
+  const bottomDeptIds = ["AUDIT", "HUMAN RESOURCES", "OJT"].filter(
     (id) => selectedDept === "ALL" || selectedDept === id
   );
 
@@ -920,26 +953,29 @@ function openDepartmentModal(deptId) {
   modalTitle.textContent = dept.name;
   modalSubtitle.textContent = dept.headTitle;
 
-  const membersHtml = members
-    .map((m) => {
-      const mOwlTint =
-        m.tier === "graphic"
-          ? "owl-graphic"
-          : DEPARTMENTS[m.department]?.owlClass || "owl-exec";
-      return `
-      <button type="button" class="relation-btn" data-open-person="${m.id}">
-        <div class="relation-btn-left">
-          <img src="${OWL_ICON_SRC}" alt="" aria-hidden="true" class="relation-owl ${mOwlTint}" />
-          <div>
-            <div class="relation-name">${escapeHtml(m.name)}</div>
-            <div class="relation-role">${escapeHtml(m.role)}</div>
-          </div>
-        </div>
-        <span class="relation-arrow">View &rarr;</span>
-      </button>
-    `;
-    })
-    .join("");
+  const membersHtml =
+    members.length > 0
+      ? members
+          .map((m) => {
+            const mOwlTint =
+              m.tier === "graphic"
+                ? "owl-graphic"
+                : DEPARTMENTS[m.department]?.owlClass || "owl-exec";
+            return `
+          <button type="button" class="relation-btn" data-open-person="${m.id}">
+            <div class="relation-btn-left">
+              <img src="${OWL_ICON_SRC}" alt="" aria-hidden="true" class="relation-owl ${mOwlTint}" />
+              <div>
+                <div class="relation-name">${escapeHtml(m.name)}</div>
+                <div class="relation-role">${escapeHtml(m.role)}</div>
+              </div>
+            </div>
+            <span class="relation-arrow">View &rarr;</span>
+          </button>
+        `;
+          })
+          .join("")
+      : `<p class="section-copy">No trainees or members assigned yet.</p>`;
 
   const dutiesHtml = dept.responsibilities
     .map((item) => `<li>${escapeHtml(item)}</li>`)
@@ -968,7 +1004,7 @@ function openDepartmentModal(deptId) {
     </div>
 
     <div>
-      <h3 class="section-heading">Department Roster (Click a Name)</h3>
+      <h3 class="section-heading">Department Roster</h3>
       <div class="relation-list">${membersHtml}</div>
     </div>
   `;
