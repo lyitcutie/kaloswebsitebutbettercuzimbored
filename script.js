@@ -569,22 +569,6 @@ const PEOPLE = [
     ]
   },
 
-   { 
-      id: "kido", 
-      name: "kupalogs", 
-      role: :"mangupal", 
-      department: "OJT",
-      tier: "tier 3",
-      reportsTo: "boss gab",
-      branch: "villa 2",
-      summary: "mangupal palagi",
-      responsibilities: [
-         "ayoko non",
-         "pass po sa resposibilities",
-         
-      ]
-   },
-
   // AUDIT DEPARTMENT (Coral Red #ff5757)
   {
     id: "rogelio-vilaga",
