@@ -574,7 +574,7 @@ const PEOPLE = [
     role: "OJT - MARKETING",
     department: "OJT",
     tier: "staff",
-    reportsTo: "lloyd-espineli",
+    reportsTo: "lloyd-espineli", "lawrence-derpo",
     branch: "San Mateo / Marketing",
     summary:
       "OJT",
@@ -590,7 +590,7 @@ const PEOPLE = [
     role: "OJT - MARKETING",
     department: "OJT",
     tier: "staff",
-    reportsTo: "lloyd-espineli",
+    reportsTo: "lloyd-espineli", "lawrence-derpo",
     branch: "Tañong Marikina / Marketing",
     summary:
       "OJT",
