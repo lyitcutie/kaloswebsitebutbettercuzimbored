@@ -575,7 +575,23 @@ const PEOPLE = [
     department: "OJT",
     tier: "staff",
     reportsTo: "lloyd-espineli",
-    branch: "San Mateo",
+    branch: "San Mateo / Marketing",
+    summary:
+      "OJT",
+    responsibilities: [
+      "",
+      "",
+      ""
+    ]
+     },
+        {
+    id: "byans-nicole",
+    name: "Beyance Nicole Rodriguez",
+    role: "OJT - MARKETING",
+    department: "OJT",
+    tier: "staff",
+    reportsTo: "lloyd-espineli",
+    branch: "Tañong Marikina / Marketing",
     summary:
       "OJT",
     responsibilities: [
